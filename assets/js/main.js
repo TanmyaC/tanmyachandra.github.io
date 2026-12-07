@@ -44,4 +44,11 @@
   document.querySelectorAll('[data-theme-link]').forEach(function (a) {
     a.addEventListener('click', function () { select(a.dataset.themeLink); });
   });
+
+  // Links like /work/#theme-agentic-ai open that theme and scroll to the tabs
+  var m = location.hash.match(/^#theme-(.+)$/);
+  if (m && document.getElementById('panel-' + m[1])) {
+    select(m[1]);
+    document.getElementById('themes').scrollIntoView();
+  }
 })();

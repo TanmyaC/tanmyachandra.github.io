@@ -1,0 +1,192 @@
+---
+layout: default
+title: Work
+permalink: /work/
+description: Themes, experience, skills and personal projects of Tanmya Chandra, Senior Software Engineer at Miro.
+contact: true
+---
+{%- assign n = 0 -%}
+
+<section class="section section--first">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="pill">Work</span>
+      <h1 class="page__title">What I build, and where</h1>
+      <p class="section__aside">Ten years on enterprise platforms, most recently Miro's. Start with the themes, or jump to a section.</p>
+    </div>
+    <nav class="jump" aria-label="On this page">
+      <a href="#themes">{% include icon.html name="tag" size=15 %} Themes</a>
+      <a href="#experience">{% include icon.html name="route" size=15 %} Experience</a>
+      <a href="#skills">{% include icon.html name="braces" size=15 %} Skills</a>
+      {%- if site.data.projects.size > 0 %}<a href="#projects">{% include icon.html name="code" size=15 %} Personal projects</a>{% endif %}
+    </nav>
+  </div>
+</section>
+
+<!-- Themes -->
+{%- assign n = n | plus: 1 %}
+<section class="section section--near" id="themes">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="pill">0{{ n }} · Themes</span>
+      <h2>What I work on, by theme</h2>
+      <p class="section__aside">Six threads run through my work on Miro's Enterprise Platform. Pick one to see what I built and what it changed.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Themes">
+      {%- for t in site.data.themes %}
+      <button class="tab" role="tab" id="tab-{{ t.id }}" aria-controls="panel-{{ t.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-theme="{{ t.id }}">{{ t.name }}</button>
+      {%- endfor %}
+    </div>
+
+    {%- for t in site.data.themes %}
+    <div class="theme" role="tabpanel" id="panel-{{ t.id }}" aria-labelledby="tab-{{ t.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="theme__main">
+        <h3>{{ t.title }}</h3>
+        {%- for p in t.points %}<p>{{ p | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endfor %}
+        <div class="chips">{% for tag in t.tags %}<span class="chip{% if t.ai and forloop.index <= 2 %} chip--blue{% endif %}">{{ tag }}</span>{% endfor %}</div>
+      </div>
+      <div class="theme__side">{% include figure.html f=t.figure %}</div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- Experience -->
+{%- assign n = n | plus: 1 %}
+{%- assign now_s = site.time | date: "%s" | plus: 0 %}
+{%- assign jobs_oldest_first = site.data.experience | reverse %}
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="pill">0{{ n }} · Experience</span>
+      <h2>Ten years, five companies</h2>
+    </div>
+
+    <figure class="fig">
+      <div class="fig__t">Career at a glance, sized by time</div>
+      <div class="career-bar" role="img" aria-label="{% for j in jobs_oldest_first %}{{ j.short }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
+        {%- for j in jobs_oldest_first %}
+          {%- assign s = j.start | date: "%s" | plus: 0 %}
+          {%- if j.end == "present" %}{% assign e = now_s %}{% else %}{% assign e = j.end | date: "%s" | plus: 0 %}{% endif %}
+          {%- assign days = e | minus: s | divided_by: 86400 %}
+        <span class="bg-{{ j.color }}" style="flex-grow: {{ days }}">{% if days > 700 %}{{ j.company }}{% endif %}</span>
+        {%- endfor %}
+      </div>
+      <div class="chips">{% for j in jobs_oldest_first %}<span class="chip{% if forloop.last %} chip--blue{% endif %}">{{ j.short }}</span>{% endfor %}</div>
+    </figure>
+
+    <ol class="road">
+      {%- for j in site.data.experience %}
+      <li class="stop{% if forloop.first %} stop--now{% endif %}">
+        <span class="mono stop__date">{{ j.dates }} · {{ j.location }}</span>
+        <h3>{{ j.role }} · {{ j.company }}</h3>
+        {%- if j.summary %}<p class="muted">{{ j.summary }}</p>{% endif %}
+        {%- if j.points %}
+        <ul class="bullets">
+          {%- for p in j.points %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+        {%- if j.themes %}
+        <div class="chips"><span class="muted small">Themes:</span>
+          {%- for t in site.data.themes %}<a class="chip chip--blue" href="#themes" data-theme-link="{{ t.id }}">{{ t.name }}</a>{% endfor %}
+        </div>
+        {%- endif %}
+        {%- if j.stack %}<p class="mono stop__stack">{{ j.stack }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+
+    <p class="edu"><strong>Education:</strong> {{ site.data.skills.education }}</p>
+  </div>
+</section>
+
+<!-- Skills -->
+{%- assign n = n | plus: 1 %}
+{%- assign sk = site.data.skills %}
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="pill">0{{ n }} · Skills</span>
+      <h2>My toolbox</h2>
+    </div>
+    <div class="fig">
+      <div class="skill-grid">
+        <div class="lev lev--feature">
+          <h3 class="lev__head"><span class="icon-tile icon-tile--solid">{% include icon.html name=sk.featured.icon size=20 %}</span>{{ sk.featured.name }}</h3>
+          <div class="chips">{% for i in sk.featured.items %}<span class="chip chip--white">{{ i }}</span>{% endfor %}</div>
+        </div>
+        {%- for g in sk.groups %}
+        <div class="lev">
+          <h3 class="lev__head"><span class="icon-tile icon-tile--{{ g.tone | default: 'blue' }}">{% include icon.html name=g.icon size=20 %}</span>{{ g.name }}</h3>
+          <div class="chips">{% for i in g.items %}<span class="chip">{{ i }}</span>{% endfor %}</div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+{%- if site.data.projects.size > 0 %}
+{%- assign n = n | plus: 1 %}
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="pill">0{{ n }} · Personal projects</span>
+      <h2>Built on my own time</h2>
+    </div>
+    <div class="project-grid">
+      {%- for p in site.data.projects %}
+      <article class="card project{% if forloop.first %} project--feature{% endif %}">
+        <div class="project__top"><h3>{{ p.name }}</h3>{% if p.status %}<span class="tag">{{ p.status }}</span>{% endif %}</div>
+        <p>{{ p.description }}</p>
+        {%- if p.flow %}
+        <div class="pipe">
+          {%- for nd in p.flow %}
+          {%- unless forloop.first %}<span class="arrow" aria-hidden="true">→</span>{% endunless %}
+          <div class="node{% if nd.highlight %} node--hl{% endif %}"><span class="node__who">{{ nd.who }}</span><span class="node__what">{{ nd.what }}</span>{% if nd.eff %}<span class="node__eff">{{ nd.eff }}</span>{% endif %}</div>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        <div class="chips">{% for i in p.ai_tags %}<span class="chip chip--blue">{{ i }}</span>{% endfor %}{% for i in p.tags %}<span class="chip">{{ i }}</span>{% endfor %}</div>
+        {%- if p.notes != "" or p.code != "" or p.demo != "" %}
+        <p class="project__links">
+          {%- if p.notes and p.notes != "" %}<a href="{{ p.notes }}" target="_blank" rel="noopener">Read the build notes →</a>{% endif %}
+          {%- if p.code and p.code != "" %}<a href="{{ p.code }}" target="_blank" rel="noopener">Source {% include icon.html name="code" size=14 %}</a>{% endif %}
+          {%- if p.demo and p.demo != "" %}<a href="{{ p.demo }}" target="_blank" rel="noopener">Live demo {% include icon.html name="external" size=14 %}</a>{% endif %}
+        </p>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<!-- References (shows once _data/references.yml has entries) -->
+{%- assign quotes = site.data.references | where_exp: "r", "r.quote" %}
+{%- if quotes.size > 0 %}
+{%- assign n = n | plus: 1 %}
+<section class="section" id="references">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <span class="pill">0{{ n }} · References</span>
+        <h2>What colleagues say</h2>
+      </div>
+      <a class="btn btn--outline" href="{{ '/references/' | relative_url }}">All references {% include icon.html name="arrow" size=14 %}</a>
+    </div>
+    <ul class="ref-list">
+      {%- for r in quotes limit: 3 %}
+      <li class="card ref ref--quote">
+        <blockquote>“{{ r.quote }}”</blockquote>
+        <p class="small"><strong>{{ r.author }}</strong>{% if r.role %} <span class="muted">· {{ r.role }}</span>{% endif %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{% include contact.html %}

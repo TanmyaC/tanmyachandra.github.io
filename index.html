@@ -1,282 +1,147 @@
 ---
 layout: default
+contact: true
 ---
-{%- assign n = 0 -%}
+{%- assign work = '/work/' | relative_url -%}
 
-<!-- Hero -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero__row">
-      <div class="hero__text">
-        <span class="pill">Senior Software Engineer · Miro · Amsterdam</span>
-        <h1 class="hero__title">I build enterprise platforms and <span class="hl">the AI agents that run on them</span>.</h1>
-        <p class="hero__lede">10+ years turning manual enterprise processes into secure, self-serve products used by millions. I also founded Women in Engineering at Miro, and I write about moving from backend to AI engineering.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#themes">See what I build</a>
-          {%- if site.posts.size > 0 %}<a class="btn btn--outline" href="#writing">Read my writing</a>{% endif %}
-          <a class="btn btn--outline" href="{{ site.linkedin }}" rel="me noopener" target="_blank">LinkedIn {% include icon.html name="external" size=14 %}</a>
-        </div>
-      </div>
-      <p class="sticky sticky--r hero__note">Enterprise-safe AI: the agent only ever sees what the admin asking is allowed to see.</p>
+<!-- Compact intro -->
+<section class="intro">
+  <div class="wrap intro__row">
+    <div class="intro__text">
+      <span class="pill">Senior Software Engineer · Miro · Amsterdam</span>
+      <h1 class="hero__title">I build enterprise platforms and <span class="hl">the AI agents that run on them</span>.</h1>
+      <p class="hero__lede">10+ years turning manual enterprise processes into secure, self-serve products used by millions. Founder of Women in Engineering at Miro.</p>
     </div>
-
-    {% include figure.html f=site.data.hero.figure %}
-
-    <ul class="stats">
-      {%- for s in site.data.stats %}
-      <li class="card stat"><span class="mono stat__value c-{{ s.color }}">{{ s.value }}</span><span class="stat__label">{{ s.label }}</span></li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<!-- Themes -->
-{%- assign n = n | plus: 1 %}
-<section class="section" id="themes">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">0{{ n }} · Themes</span>
-      <h2>What I work on, by theme</h2>
-      <p class="section__aside">Six threads run through my work on Miro's Enterprise Platform. Pick one to see what I built and what it changed.</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Themes">
-      {%- for t in site.data.themes %}
-      <button class="tab" role="tab" id="tab-{{ t.id }}" aria-controls="panel-{{ t.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-theme="{{ t.id }}">{{ t.name }}</button>
-      {%- endfor %}
-    </div>
-
-    {%- for t in site.data.themes %}
-    <div class="theme" role="tabpanel" id="panel-{{ t.id }}" aria-labelledby="tab-{{ t.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
-      <div class="theme__main">
-        <h3>{{ t.title }}</h3>
-        {%- for p in t.points %}<p>{{ p | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endfor %}
-        <div class="chips">{% for tag in t.tags %}<span class="chip{% if t.ai and forloop.index <= 2 %} chip--blue{% endif %}">{{ tag }}</span>{% endfor %}</div>
-      </div>
-      <div class="theme__side">{% include figure.html f=t.figure %}</div>
-    </div>
-    {%- endfor %}
-  </div>
-</section>
-
-<!-- Experience -->
-{%- assign n = n | plus: 1 %}
-{%- assign now_s = site.time | date: "%s" | plus: 0 %}
-{%- assign jobs_oldest_first = site.data.experience | reverse %}
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">0{{ n }} · Experience</span>
-      <h2>Ten years, five companies</h2>
-    </div>
-
-    <figure class="fig">
-      <div class="fig__t">Career at a glance, sized by time</div>
-      <div class="career-bar" role="img" aria-label="{% for j in jobs_oldest_first %}{{ j.short }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
-        {%- for j in jobs_oldest_first %}
-          {%- assign s = j.start | date: "%s" | plus: 0 %}
-          {%- if j.end == "present" %}{% assign e = now_s %}{% else %}{% assign e = j.end | date: "%s" | plus: 0 %}{% endif %}
-          {%- assign days = e | minus: s | divided_by: 86400 %}
-        <span class="bg-{{ j.color }}" style="flex-grow: {{ days }}">{% if days > 700 %}{{ j.company }}{% endif %}</span>
-        {%- endfor %}
-      </div>
-      <div class="chips">{% for j in jobs_oldest_first %}<span class="chip{% if forloop.last %} chip--blue{% endif %}">{{ j.short }}</span>{% endfor %}</div>
-    </figure>
-
-    <ol class="road">
-      {%- for j in site.data.experience %}
-      <li class="stop{% if forloop.first %} stop--now{% endif %}">
-        <span class="mono stop__date">{{ j.dates }} · {{ j.location }}</span>
-        <h3>{{ j.role }} · {{ j.company }}</h3>
-        {%- if j.summary %}<p class="muted">{{ j.summary }}</p>{% endif %}
-        {%- if j.points %}
-        <ul class="bullets">
-          {%- for p in j.points %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
-        </ul>
-        {%- endif %}
-        {%- if j.themes %}
-        <div class="chips"><span class="muted small">Themes:</span>
-          {%- for t in site.data.themes %}<a class="chip chip--blue" href="#themes" data-theme-link="{{ t.id }}">{{ t.name }}</a>{% endfor %}
-        </div>
-        {%- endif %}
-        {%- if j.stack %}<p class="mono stop__stack">{{ j.stack }}</p>{% endif %}
-      </li>
-      {%- endfor %}
-    </ol>
-
-    <p class="edu"><strong>Education:</strong> {{ site.data.skills.education }}</p>
-  </div>
-</section>
-
-<!-- Skills -->
-{%- assign n = n | plus: 1 %}
-{%- assign sk = site.data.skills %}
-<section class="section" id="skills">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">0{{ n }} · Skills</span>
-      <h2>My toolbox</h2>
-    </div>
-    <div class="fig">
-      <div class="skill-grid">
-        <div class="lev lev--feature">
-          <h3 class="lev__head"><span class="icon-tile icon-tile--solid">{% include icon.html name=sk.featured.icon size=20 %}</span>{{ sk.featured.name }}</h3>
-          <div class="chips">{% for i in sk.featured.items %}<span class="chip chip--white">{{ i }}</span>{% endfor %}</div>
-        </div>
-        {%- for g in sk.groups %}
-        <div class="lev">
-          <h3 class="lev__head"><span class="icon-tile icon-tile--{{ g.tone | default: 'blue' }}">{% include icon.html name=g.icon size=20 %}</span>{{ g.name }}</h3>
-          <div class="chips">{% for i in g.items %}<span class="chip">{{ i }}</span>{% endfor %}</div>
-        </div>
-        {%- endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Projects -->
-{%- if site.data.projects.size > 0 %}
-{%- assign n = n | plus: 1 %}
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">0{{ n }} · Personal projects</span>
-      <h2>Built on my own time</h2>
-    </div>
-    <div class="project-grid">
-      {%- for p in site.data.projects %}
-      <article class="card project{% if forloop.first %} project--feature{% endif %}">
-        <div class="project__top"><h3>{{ p.name }}</h3>{% if p.status %}<span class="tag">{{ p.status }}</span>{% endif %}</div>
-        <p>{{ p.description }}</p>
-        {%- if p.flow %}
-        <div class="pipe">
-          {%- for nd in p.flow %}
-          {%- unless forloop.first %}<span class="arrow" aria-hidden="true">→</span>{% endunless %}
-          <div class="node{% if nd.highlight %} node--hl{% endif %}"><span class="node__who">{{ nd.who }}</span><span class="node__what">{{ nd.what }}</span>{% if nd.eff %}<span class="node__eff">{{ nd.eff }}</span>{% endif %}</div>
-          {%- endfor %}
-        </div>
-        {%- endif %}
-        <div class="chips">{% for i in p.ai_tags %}<span class="chip chip--blue">{{ i }}</span>{% endfor %}{% for i in p.tags %}<span class="chip">{{ i }}</span>{% endfor %}</div>
-        {%- if p.notes != "" or p.code != "" or p.demo != "" %}
-        <p class="project__links">
-          {%- if p.notes and p.notes != "" %}<a href="{{ p.notes }}" target="_blank" rel="noopener">Read the build notes →</a>{% endif %}
-          {%- if p.code and p.code != "" %}<a href="{{ p.code }}" target="_blank" rel="noopener">Source {% include icon.html name="code" size=14 %}</a>{% endif %}
-          {%- if p.demo and p.demo != "" %}<a href="{{ p.demo }}" target="_blank" rel="noopener">Live demo {% include icon.html name="external" size=14 %}</a>{% endif %}
-        </p>
-        {%- endif %}
-      </article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
-
-<!-- Women in Engineering -->
-{%- assign n = n | plus: 1 %}
-{%- assign wie = site.data.wie %}
-<section class="section" id="women-in-engineering">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">0{{ n }} · Women in Engineering</span>
-    </div>
-    <div class="wie__intro">
-      <div>
-        <h2>Lifting as we climb.</h2>
-        <p class="wie__lede">I'm the <strong>Founder &amp; Convenor of Women in Engineering at Miro</strong>, a community I started for the <span class="hl">growth, confidence and career success</span> of women engineers.</p>
-        <ul class="goals" aria-label="What the community is for">
-          {%- for g in wie.goals %}
-          <li class="goal"><span class="icon-tile icon-tile--{{ g.tone | default: 'blue' }}">{% include icon.html name=g.icon size=18 %}</span>{{ g.name }}</li>
-          {%- endfor %}
-        </ul>
-      </div>
-      {%- if wie.quote.text and wie.quote.text != "" %}
-      <figure class="sticky wie__quote">
-        <blockquote>{{ wie.quote.text }}</blockquote>
-        {%- if wie.quote.author != "" %}<figcaption>— {{ wie.quote.author }}</figcaption>{% endif %}
-      </figure>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="{{ work }}">See my work {% include icon.html name="arrow" size=14 %}</a>
+      {%- if site.resume and site.resume != "" %}
+      <a class="btn btn--outline" href="{{ site.resume | relative_url }}" download>Résumé {% include icon.html name="download" size=14 %}</a>
+      {%- else %}
+      <a class="btn btn--outline" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include icon.html name="external" size=14 %}</a>
       {%- endif %}
     </div>
+  </div>
+</section>
 
-    <div class="wie__pillars">
-      {%- for p in wie.pillars %}
-      <div class="card wie-card{% if forloop.first %} wie-card--feature{% endif %}">
-        <div class="wie-card__top">
-          <span class="icon-tile{% if forloop.first %} icon-tile--solid{% endif %}">{% include icon.html name=p.icon size=20 %}</span>
-          <span class="mono wie-card__label">{{ p.label }}</span>
-        </div>
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.text }}</p>
-      </div>
+<!-- Bento: each tile is a summary that opens its full page -->
+<section class="wrap bento" aria-label="Highlights">
+
+  <!-- What I'm building now -->
+  <a class="tile tile--s4" href="{{ work }}#theme-agentic-ai">
+    <div class="tile__head"><span class="tile__kicker">What I'm building now</span><span class="tag">Agentic AI</span></div>
+    <h2 class="tile__title">An AI admin assistant that's safe for the enterprise</h2>
+    <div class="pipe pipe--mini">
+      <div class="node"><span class="node__who">Admin</span><span class="node__what">Asks a question</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="node node--loop"><span class="node__who">Agent</span><span class="node__what">Picks a tool</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="node node--hl"><span class="node__who">Tool layer · mine</span><span class="node__what">Runs as the real user</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="node"><span class="node__who">Agent</span><span class="node__what">Answers safely</span></div>
+    </div>
+    <span class="tile__go">How it works {% include icon.html name="arrow" size=14 %}</span>
+  </a>
+
+  <!-- Career -->
+  {%- assign now_s = site.time | date: "%s" | plus: 0 %}
+  {%- assign jobs_oldest_first = site.data.experience | reverse %}
+  <a class="tile tile--s2 tile--sticky" href="{{ work }}#experience">
+    <span class="tile__kicker">Career</span>
+    <div>
+      <div class="tile__big">10+</div>
+      <div class="tile__sub">years building B2B platforms, {{ site.data.experience.size }} companies</div>
+    </div>
+    <div class="mini-career" role="img" aria-label="Time at each company: {% for j in jobs_oldest_first %}{{ j.short }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
+      {%- for j in jobs_oldest_first %}
+        {%- assign s = j.start | date: "%s" | plus: 0 %}
+        {%- if j.end == "present" %}{% assign e = now_s %}{% else %}{% assign e = j.end | date: "%s" | plus: 0 %}{% endif %}
+        {%- assign days = e | minus: s | divided_by: 86400 %}
+      <span style="flex-grow: {{ days }}; opacity: {% if forloop.last %}1{% else %}{{ forloop.index | times: 0.15 | plus: 0.15 }}{% endif %}"></span>
       {%- endfor %}
     </div>
+  </a>
 
-    <figure class="fig">
-      <div class="fig__t">Workshops I've run</div>
-      <ol class="pipe">
-        {%- for w in wie.workshops %}
-        <li class="node node--icon{% if forloop.index == 2 %} node--hl{% endif %}">
-          <span class="node__icon">{% include icon.html name=w.icon size=20 %}</span>
-          <span class="node__who">0{{ forloop.index }}</span><span class="node__what">{{ w.name }}</span>
-        </li>
-        {%- endfor %}
-      </ol>
-    </figure>
-  </div>
-</section>
-
-<!-- Writing (shows once there are posts in _posts/) -->
-{%- if site.posts.size > 0 %}
-{%- assign n = n | plus: 1 %}
-<section class="section" id="writing">
-  <div class="wrap">
-    <div class="section__head section__head--split">
-      <div>
-        <span class="pill">0{{ n }} · Writing</span>
-        <h2>Notes from the build</h2>
-      </div>
-      <a class="btn btn--outline" href="{{ '/blog/' | relative_url }}">All writing {% include icon.html name="arrow" size=14 %}</a>
+  <!-- Themes -->
+  <a class="tile tile--s3" href="{{ work }}#themes">
+    <div class="tile__head"><span class="tile__kicker">What I work on</span><span class="icon-tile icon-tile--sm">{% include icon.html name="tag" size=18 %}</span></div>
+    <h2 class="tile__title">Six themes, one platform</h2>
+    <div class="chips">
+      {%- for t in site.data.themes %}
+      <span class="chip chip--icon"><span class="chip__dot tone--{{ t.tone | default: 'blue' }}">{% include icon.html name=t.icon size=12 %}</span>{{ t.name }}</span>
+      {%- endfor %}
     </div>
-    {% include writing.html limit=3 %}
-  </div>
-</section>
-{%- endif %}
+    <span class="tile__go">Explore my work {% include icon.html name="arrow" size=14 %}</span>
+  </a>
 
-<!-- References (shows once _data/references.yml has entries) -->
-{%- assign quotes = site.data.references | where_exp: "r", "r.quote" %}
-{%- if quotes.size > 0 %}
-{%- assign n = n | plus: 1 %}
-<section class="section" id="references">
-  <div class="wrap">
-    <div class="section__head section__head--split">
-      <div>
-        <span class="pill">0{{ n }} · References</span>
-        <h2>What colleagues say</h2>
-      </div>
-      <a class="btn btn--outline" href="{{ '/references/' | relative_url }}">All references {% include icon.html name="arrow" size=14 %}</a>
-    </div>
-    <ul class="ref-list">
-      {%- for r in quotes limit: 3 %}
-      <li class="card ref ref--quote">
-        <blockquote>“{{ r.quote }}”</blockquote>
-        <p class="small"><strong>{{ r.author }}</strong>{% if r.role %} <span class="muted">· {{ r.role }}</span>{% endif %}</p>
-      </li>
+  <!-- Latest writing -->
+  {%- assign latest = site.posts.first %}
+  {%- if latest %}
+  {%- assign latest_href = latest.url | relative_url %}
+  {%- if latest.external_url %}{% assign latest_href = latest.external_url %}{% endif %}
+  {%- assign latest_icon = latest.icon | default: "pen" %}
+  <a class="tile tile--s3" href="{{ latest_href }}"{% if latest.external_url %} target="_blank" rel="noopener"{% endif %}>
+    <div class="tile__head"><span class="tile__kicker">Latest writing</span><span class="icon-tile icon-tile--sm">{% include icon.html name=latest_icon size=18 %}</span></div>
+    {%- if latest.series %}<span class="pill pill--sm">{{ latest.series }}</span>{% endif %}
+    <h2 class="tile__title">{{ latest.title }}</h2>
+    <div class="split-bar" aria-hidden="true"><span class="split-bar__a">Prompt</span><span class="split-bar__b">Engineering around the model</span></div>
+    <span class="tile__go">Read the post{% if latest.read_time %} · {{ latest.read_time | remove: " read" }}{% endif %} {% include icon.html name="arrow" size=14 %}</span>
+  </a>
+  {%- endif %}
+
+  <!-- Impact -->
+  <div class="tile tile--s2">
+    <span class="tile__kicker">Impact</span>
+    <ul class="mini-stats">
+      {%- for s in site.data.stats offset: 1 limit: 4 %}
+      <li><b class="mono c-{{ s.color }}">{{ s.value }}</b><span>{{ s.label | remove: ", mid-incident" | replace: "orphaned records cleaned up", "orphaned records cleaned" }}</span></li>
       {%- endfor %}
     </ul>
   </div>
-</section>
-{%- endif %}
 
-<!-- Contact -->
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="card contact">
-      <h2>Let's talk enterprise platforms, AI agents, or who gets to build them.</h2>
-      <p class="muted">I'm happy to chat about engineering, mentoring, speaking at your event, or the move from backend to AI engineering.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
-        <a class="btn btn--outline" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include icon.html name="external" size=14 %}</a>
-        {%- if site.resume and site.resume != "" %}<a class="btn btn--outline" href="{{ site.resume | relative_url }}" download>Résumé {% include icon.html name="download" size=14 %}</a>{% endif %}
-      </div>
+  <!-- Side project -->
+  {%- assign p = site.data.projects.first %}
+  {%- if p %}
+  <a class="tile tile--s2" href="{{ work }}#projects">
+    <div class="tile__head"><span class="tile__kicker">Side project</span>{% if p.status %}<span class="tag">{{ p.status }}</span>{% endif %}</div>
+    <h2 class="tile__title">{{ p.name }}</h2>
+    <p class="tile__text">Practise system design interviews with an AI interviewer and get an honest grade.</p>
+    <div class="pipe pipe--mini pipe--row">
+      <div class="node"><span class="node__who">Alex</span><span class="node__what">Interviews</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="node node--hl"><span class="node__who">Sam</span><span class="node__what">Grades</span></div>
+    </div>
+    <span class="tile__go">See the build {% include icon.html name="arrow" size=14 %}</span>
+  </a>
+  {%- endif %}
+
+  <!-- Community -->
+  <a class="tile tile--s2 tile--soft" href="{{ '/community/' | relative_url }}">
+    <div class="tile__head"><span class="tile__kicker">Community</span><span class="icon-tile icon-tile--sm icon-tile--solid">{% include icon.html name="star" size=18 %}</span></div>
+    <h2 class="tile__title">Lifting as we climb</h2>
+    <p class="tile__text">Founder &amp; Convenor, Women in Engineering at Miro.</p>
+    <ul class="mini-goals" aria-label="What the community is for">
+      {%- for g in site.data.wie.goals %}
+      <li class="tone--{{ g.tone | default: 'blue' }}" title="{{ g.name }}">{% include icon.html name=g.icon size=15 %}<span class="sr">{{ g.name }}</span></li>
+      {%- endfor %}
+    </ul>
+    <span class="tile__go">Mentoring, workshops, hiring {% include icon.html name="arrow" size=14 %}</span>
+  </a>
+
+  <!-- Toolbox -->
+  <a class="tile tile--s3" href="{{ work }}#skills">
+    <div class="tile__head"><span class="tile__kicker">Toolbox</span><span class="icon-tile icon-tile--sm icon-tile--amber">{% include icon.html name="braces" size=18 %}</span></div>
+    <p class="toolbox">{{ site.data.skills.toolbox | join: " · " }} · <span class="c-blue">{{ site.data.skills.toolbox_ai | join: " · " }}</span></p>
+    <span class="tile__go">All skills {% include icon.html name="arrow" size=14 %}</span>
+  </a>
+
+  <!-- Say hi -->
+  <div class="tile tile--s3 tile--dark" id="contact">
+    <span class="tile__kicker">Say hi</span>
+    <h2 class="tile__title">Let's talk platforms, AI agents, or who gets to build them.</h2>
+    <div class="btn-row tile__go">
+      <a class="btn btn--light" href="mailto:{{ site.email }}">Email me</a>
+      <a class="btn btn--ghost" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include icon.html name="external" size=14 %}</a>
     </div>
   </div>
+
 </section>

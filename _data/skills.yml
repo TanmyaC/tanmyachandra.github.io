@@ -23,3 +23,7 @@ groups:
     items: [User & group management, SCIM, SSO, Authentication, Authorization, Enterprise policies]
 
 education: Bachelor's, Electrical, Electronics & Communications Engineering · Institute of Engineering and Management
+
+# One-line summary on the home page "Toolbox" tile. `toolbox_ai` is shown in blue after it.
+toolbox: [Kotlin, Java, Spring, PostgreSQL, Kafka, Temporal, AWS]
+toolbox_ai: [LLM tool calling, Agent security]

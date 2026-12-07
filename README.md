@@ -41,7 +41,7 @@ Work in progress goes in `_drafts/` (no date in the filename). Drafts are never 
 
 ## References
 
-Add entries to `_data/references.yml`. Examples are in the file's comments. The `/references/` page and its nav link appear once there's at least one entry, and up to three recommendations (entries with a `quote`) also show on the home page.
+Add entries to `_data/references.yml`. Examples are in the file's comments. The `/references/` page and its nav link appear once there's at least one entry, and up to three recommendations (entries with a `quote`) also show on the Work page.
 
 ## Run locally
 
@@ -58,3 +58,14 @@ Then open http://localhost:4000.
 2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 3. Each push to `main` deploys. Name the repo `<username>.github.io` to serve it at `https://<username>.github.io`. Any other name serves it at `https://<username>.github.io/<repo>/`, and the workflow sets the base path for you.
 4. Optional custom domain: add it under **Settings → Pages**.
+
+## Pages
+
+| Page | File | What's on it |
+|---|---|---|
+| Home | `index.html` | Short intro and a grid of tiles that link to the other pages |
+| Work | `work.html` | Themes, experience, skills, personal projects, references |
+| Writing | `blog/index.html` | All posts and what's coming next |
+| Community | `community.html` | Women in Engineering |
+
+Home tiles read from the same `_data` files. Theme chips use `icon` and `tone` in `_data/themes.yml`; the Toolbox tile uses `toolbox` and `toolbox_ai` in `_data/skills.yml`. Link to one theme with `/work/#theme-<id>`.

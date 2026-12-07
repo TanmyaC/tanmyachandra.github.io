@@ -1,5 +1,5 @@
-{%- assign home = '/' | relative_url -%}
-{%- if page.url == '/' -%}{%- assign home = '' -%}{%- endif -%}
+{%- assign say_hi = '/' | relative_url | append: '#contact' -%}
+{%- if page.contact -%}{%- assign say_hi = '#contact' -%}{%- endif -%}
 <header class="nav">
   <div class="wrap nav__inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
@@ -8,18 +8,16 @@
     </a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">{% include icon.html name="menu" size=20 %}</button>
     <nav id="nav-links" class="nav__links" aria-label="Main">
-      <a href="{{ home }}#themes">Themes</a>
-      <a href="{{ home }}#experience">Experience</a>
-      <a href="{{ home }}#skills">Skills</a>
-      <a href="{{ home }}#projects">Projects</a>
-      <a href="{{ home }}#women-in-engineering">Women in Eng</a>
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/work/' | relative_url }}"{% if page.url == '/work/' %} aria-current="page"{% endif %}>Work</a>
       {%- if site.posts.size > 0 %}
-      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
       {%- endif %}
+      <a href="{{ '/community/' | relative_url }}"{% if page.url == '/community/' %} aria-current="page"{% endif %}>Community</a>
       {%- if site.data.references.size > 0 %}
       <a href="{{ '/references/' | relative_url }}"{% if page.url == '/references/' %} aria-current="page"{% endif %}>References</a>
       {%- endif %}
-      <a class="btn btn--primary btn--sm" href="{{ home }}#contact">Say hi</a>
+      <a class="btn btn--primary btn--sm" href="{{ say_hi }}">Say hi</a>
     </nav>
   </div>
 </header>

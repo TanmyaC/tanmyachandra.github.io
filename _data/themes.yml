@@ -1,4 +1,5 @@
-# Each theme is one tab in "01 · Themes".
+# Each theme is one tab on the Work page, and one chip on the home page.
+# icon: any name in _includes/icon.html · tone: blue | amber | green | red | sticky
 # `points` support **bold** markdown. `figure` draws the diagram on the right:
 #   type: guards  -> stepped list (items: [text, ...]; the last one is highlighted)
 #   type: flow    -> boxes and arrows (nodes: [{who, what, eff, highlight: true}])
@@ -6,6 +7,8 @@
 #   type: sticky  -> one big number on a sticky note (value, text)
 - id: agentic-ai
   name: Agentic AI
+  icon: sparkle
+  tone: blue
   title: Agentic AI for Enterprise Administration
   points:
     - "I **architected and built the agent tool layer** for Miro's agentic administration assistant, an AI chat assistant that answers enterprise admins' questions about their organization, teams, users and settings."
@@ -19,6 +22,8 @@
 
 - id: ai-dev-productivity
   name: AI Developer Productivity
+  icon: code
+  tone: amber
   title: AI Developer Productivity
   points:
     - "**Cut time to first PR review by 25%** by building AI code-review notification automation, giving multiple teams one unified platform and less review load."
@@ -35,6 +40,8 @@
 
 - id: user-management
   name: User Management at Scale
+  icon: people
+  tone: green
   title: User Management at Scale
   points:
     - "**Delivered User Groups on schedule for GA** by taking on and refining an unexpected requirement. It's now available to all Enterprise and Business plan customers."
@@ -52,6 +59,8 @@
 
 - id: enterprise-security
   name: Enterprise Security
+  icon: lock
+  tone: red
   title: "Enterprise Security: Authentication, Authorization & Access"
   points:
     - "**Subject-matter expert for enterprise security**, accountable for who can access what across the platform and for closing security gaps. Sole owner of domain control and SSO."
@@ -66,6 +75,8 @@
 
 - id: product-direction
   name: Product Direction
+  icon: compass
+  tone: sticky
   title: Product Direction
   points:
     - "**Go-to engineer for product managers:** I surface edge cases and scope decisions early through a decision log that a PM plans to reuse across projects."
@@ -78,6 +89,8 @@
 
 - id: cost-risk-reliability
   name: Cost, Risk & Reliability
+  icon: shield
+  tone: blue
   title: Cost, Risk & Reliability
   points:
     - "**Lowered infrastructure cost and strengthened GDPR compliance:** cut search-index storage ~30% and removed 500K+ orphaned records with continuous automated cleanup."

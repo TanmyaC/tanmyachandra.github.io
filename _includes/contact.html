@@ -1,0 +1,13 @@
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="card contact">
+      <h2>Let's talk enterprise platforms, AI agents, or who gets to build them.</h2>
+      <p class="muted">I'm happy to chat about engineering, mentoring, speaking at your event, or the move from backend to AI engineering.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="btn btn--outline" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include icon.html name="external" size=14 %}</a>
+        {%- if site.resume and site.resume != "" %}<a class="btn btn--outline" href="{{ site.resume | relative_url }}" download>Résumé {% include icon.html name="download" size=14 %}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
