@@ -31,7 +31,8 @@ description: What Tanmya Chandra builds on Miro's Enterprise Platform, theme by 
     <span class="kicker">What I'm building{% if p.status %} · {{ p.status }}{% endif %}</span>
     <h2 class="card-title">{{ p.name }}</h2>
     <span class="tile__text">{{ p.short | default: p.description }}</span>
-    <span class="tile__go">Agents, prompt caching, voice and observability ›</span>
+    {%- if p.ai_tags %}<span class="chips">{% for i in p.ai_tags %}<span class="chip chip--white chip--blue">{{ i }}</span>{% endfor %}</span>{% endif %}
+    <span class="tile__go">See the AI engineering inside ›</span>
   </a>
 </section>
 {%- endif %}

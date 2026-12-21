@@ -8,7 +8,7 @@
 #   why: Why you're building it (optional)
 #   image: /assets/img/shot.png   # optional screenshot, with image_alt
 #   stats: [{value, label}]       # optional headline numbers
-#   decisions: [{title, text}]    # optional engineering decisions
+#   decisions: [{term, title, text}]  # optional; `term` is the AI concept, shown in blue
 #   tags: [Kotlin, Postgres]   # `ai_tags` render in blue
 #   code: https://github.com/...
 #   demo: https://...
@@ -38,32 +38,53 @@
     - { value: "~$0.49", label: "per full interview before caching", color: ink }
     - { value: "<1 s", label: "to the interviewer's first spoken sentence, on CPU", color: amber }
   decisions:
-    - title: Two agents, kept apart
+    - term: Multi-agent
+      title: Two agents, kept apart
       text: >-
         Sam designs the model solution from the agreed scope without seeing your answer, then compares
         area by area: matches, also valid, flawed or wrong. The grade can't drift toward what you drew.
-    - title: The hidden spec never leaves the server
+    - term: LLM-as-judge
+      title: Graded against a written rubric
       text: >-
-        Each question carries a private spec (real scale, the crux, curveballs) that only the interviewer
-        sees. The catalog is plain Markdown, validated in CI on every push.
-    - title: Prompts laid out for caching
+        The debrief rates four competencies from 1 to 4 against a rubric for your level, and every green
+        or red flag has to quote your own words as evidence.
+    - term: Context engineering
+      title: Each agent sees only what it should
       text: >-
-        Prompt parts are ordered by how often they change, with 1-hour and 5-minute cache breakpoints.
-        A build check fails if a cached prefix drifts by a single byte.
-    - title: Self-hosted voice
+        Every question carries a hidden spec (real scale, the crux, curveballs) that only the interviewer
+        sees, on the server. The whiteboard reaches the model as structured text with every message.
+    - term: Prompt caching
+      title: Prompts laid out for the cache
       text: >-
-        Whisper, Kokoro and Silero run on my own speech server behind the Next.js API, so there's no
-        third-party voice service and audio is never stored.
-    - title: Observable from day one
+        Prompt parts are ordered by how often they change, with 1-hour and 5-minute breakpoints. A check
+        fails if a cached prefix drifts by one byte, and replaying recorded interviews measured the saving.
+    - term: Reasoning effort
+      title: Effort tuned per route
+      text: >-
+        Interview turns run at low effort, because speed matters mid-conversation. The debrief and model
+        solution run at high effort, where depth matters more than latency.
+    - term: Speech AI
+      title: Self-hosted voice
+      text: >-
+        Whisper for speech to text, Kokoro for the interviewer's voice and Silero for turn detection run
+        on my own speech server. No third-party voice service, and audio is never stored.
+    - term: LLM observability
+      title: Every call is traceable
       text: >-
         Every request, Claude call and speech call logs one JSON line with a shared request ID, token
-        counts, cost and time to first token. A Grafana dashboard and a cost report read them.
-    - title: Resilient model calls
+        counts, time to first token and outcome. A Grafana dashboard reads them.
+    - term: Cost tracking
+      title: Cost per interview, not per month
       text: >-
-        Every call streams, a declined request retries on a fallback model, and replies are normalized,
-        so an unexpected shape can't break a page.
-  ai_tags: [Claude API, Multi-agent prompts, Prompt caching, LLM observability]
-  tags: [Next.js, TypeScript, FastAPI, Whisper, Docker, Grafana]
+        Each call is priced from its token counts, each session shows its cost and cache hit rate, and a
+        report breaks spend down by route, with p50 and p90 latency.
+    - term: Reliability
+      title: Model calls that degrade gracefully
+      text: >-
+        Every call streams, a declined request retries on a fallback model, malformed JSON is salvaged,
+        and replies are normalized, so an unexpected shape can't break a page.
+  ai_tags: [Multi-agent, LLM-as-judge, Context engineering, Prompt caching, LLM observability, Speech AI]
+  tags: [Claude API, Next.js, TypeScript, FastAPI, Whisper, Docker, Grafana]
   code: https://github.com/TanmyaC/designdojo
   demo: ""
   notes: https://claude.ai/artifact/3hKEAzibp3bXky6btguDUP

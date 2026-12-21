@@ -68,6 +68,7 @@ layout: default
       <span class="kicker">What I'm building{% if p.status %} · {{ p.status }}{% endif %}</span>
       <h2 class="card-title">{{ p.name }}</h2>
       <span class="tile__text">{{ p.short | default: p.description }}</span>
+      {%- if p.ai_tags %}<span class="chips">{% for i in p.ai_tags limit: 3 %}<span class="chip chip--blue">{{ i }}</span>{% endfor %}</span>{% endif %}
       <span class="tile__go">See how it's built ›</span>
     </a>
     {%- endif %}

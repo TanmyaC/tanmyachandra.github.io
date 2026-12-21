@@ -45,10 +45,11 @@ description: What Tanmya Chandra is building, starting with Design Dojo, an AI s
   {%- endif %}
 
   {%- if p.decisions %}
-  <h2 class="kicker" style="margin: 56px 0 20px">Engineering decisions</h2>
+  <h2 class="kicker" style="margin: 56px 0 20px">The AI engineering inside</h2>
   <div class="grid-3">
     {%- for d in p.decisions %}
     <div class="skill-group">
+      {%- if d.term %}<span class="chip chip--blue" style="align-self: flex-start">{{ d.term }}</span>{% endif %}
       <h3 style="font-size: 1.0625rem; letter-spacing: -0.01em">{{ d.title }}</h3>
       <p class="tile__text" style="margin: 0">{{ d.text }}</p>
     </div>
