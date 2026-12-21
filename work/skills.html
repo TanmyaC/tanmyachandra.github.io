@@ -1,0 +1,29 @@
+---
+layout: default
+title: Skills
+permalink: /work/skills/
+description: Tanmya Chandra's toolbox, from agentic AI to Kotlin, Kafka and enterprise identity.
+---
+{%- assign sk = site.data.skills %}
+<section class="wrap page-head rise">
+  <p class="eyebrow">Work</p>
+  <h1 class="page-title">The toolbox.</h1>
+  <p class="lede">AI-native engineering on top of a decade of backend, data and enterprise identity work.</p>
+  {% include work-nav.html current="skills" %}
+</section>
+
+<section class="wrap section section--tight" aria-label="Skills">
+  <div class="grid-3">
+    <div class="skill-group skill-group--wide">
+      <h2 class="kicker">{{ sk.featured.name }}</h2>
+      <div class="chips">{% for i in sk.featured.items %}<span class="chip">{{ i }}</span>{% endfor %}</div>
+    </div>
+    {%- for g in sk.groups %}
+    <div class="skill-group">
+      <h2 class="kicker">{{ g.name }}</h2>
+      <div class="chips">{% for i in g.items %}<span class="chip">{{ i }}</span>{% endfor %}</div>
+    </div>
+    {%- endfor %}
+  </div>
+  <p class="edu">Education: {{ sk.education }}</p>
+</section>

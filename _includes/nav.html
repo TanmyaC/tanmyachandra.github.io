@@ -1,23 +1,31 @@
-{%- assign say_hi = '/' | relative_url | append: '#contact' -%}
-{%- if page.contact -%}{%- assign say_hi = '#contact' -%}{%- endif -%}
+{%- assign url = page.url -%}
+{%- assign section = "" -%}
+{%- if url == '/' %}{% assign section = "home" %}
+{%- elsif url contains '/work/' %}{% assign section = "work" %}
+{%- elsif url contains '/blog/' or page.layout == 'post' %}{% assign section = "writing" %}
+{%- elsif url contains '/community/' %}{% assign section = "community" %}
+{%- elsif url contains '/references/' %}{% assign section = "references" %}
+{%- endif -%}
 <header class="nav">
   <div class="wrap nav__inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
-      <span class="brand__mark" aria-hidden="true">TC</span>
-      <span><span class="brand__name">{{ site.title }}</span><span class="brand__sub">Notes from the build</span></span>
+      <span class="brand__mark" aria-hidden="true">TC</span>{{ site.title }}
     </a>
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">{% include icon.html name="menu" size=20 %}</button>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <nav id="nav-links" class="nav__links" aria-label="Main">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
-      <a href="{{ '/work/' | relative_url }}"{% if page.url == '/work/' %} aria-current="page"{% endif %}>Work</a>
+      <a href="{{ '/' | relative_url }}"{% if section == "home" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/work/' | relative_url }}"{% if section == "work" %} aria-current="page"{% endif %}>Work</a>
       {%- if site.posts.size > 0 %}
-      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if section == "writing" %} aria-current="page"{% endif %}>Writing</a>
       {%- endif %}
-      <a href="{{ '/community/' | relative_url }}"{% if page.url == '/community/' %} aria-current="page"{% endif %}>Community</a>
+      <a href="{{ '/community/' | relative_url }}"{% if section == "community" %} aria-current="page"{% endif %}>Community</a>
       {%- if site.data.references.size > 0 %}
-      <a href="{{ '/references/' | relative_url }}"{% if page.url == '/references/' %} aria-current="page"{% endif %}>References</a>
+      <a href="{{ '/references/' | relative_url }}"{% if section == "references" %} aria-current="page"{% endif %}>References</a>
       {%- endif %}
-      <a class="btn btn--primary btn--sm" href="{{ say_hi }}">Say hi</a>
+      <a class="btn btn--primary btn--sm" href="#contact">Say hi</a>
     </nav>
   </div>
 </header>

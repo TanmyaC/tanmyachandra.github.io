@@ -1,19 +1,31 @@
 ---
 layout: default
 title: Writing
-description: Writing on enterprise platforms, AI agents and engineering culture.
+description: Writing on enterprise platforms, AI agents and the move from backend to AI engineering.
 ---
-<section class="section">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">Writing</span>
-      <h2>Notes from the build</h2>
-      <p class="section__aside">Enterprise platforms, AI agents, the move from backend to AI engineering, and the people who build it all.</p>
-    </div>
-    {%- if site.posts.size > 0 %}
-    {% include writing.html limit=1000 %}
-    {%- else %}
-    <p class="empty">First post coming soon.</p>
-    {%- endif %}
-  </div>
+<section class="wrap page-head rise">
+  <p class="eyebrow">Writing</p>
+  <h1 class="page-title">Notes from the build.</h1>
+  <p class="lede">I'm a backend engineer learning to engineer AI, in public. One project built from scratch, what my backend habits got right, and what I had to unlearn.</p>
 </section>
+
+<section class="wrap section section--tight" aria-labelledby="pub-h">
+  <h2 id="pub-h" class="kicker" style="margin-bottom: 20px">Published</h2>
+  {%- if site.posts.size > 0 %}
+  {% include post-list.html posts=site.posts limit=1000 %}
+  {%- else %}
+  <p class="empty">First post coming soon.</p>
+  {%- endif %}
+</section>
+
+{%- assign wr = site.data.writing %}
+{%- if wr.upcoming.size > 0 %}
+<section class="wrap section section--tight" aria-labelledby="next-h">
+  <h2 id="next-h" class="kicker">{{ wr.upcoming_title }}</h2>
+  <ol class="upcoming">
+    {%- for u in wr.upcoming %}
+    <li><span class="mono">0{{ forloop.index }}</span><span><b>{{ u.title }}{% if u.next %}<span class="tag-next">Next</span>{% endif %}</b><span>{{ u.text }}</span></span></li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}

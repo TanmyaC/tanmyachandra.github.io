@@ -1,0 +1,31 @@
+---
+layout: default
+title: Side projects
+permalink: /work/projects/
+description: Personal projects I build on my own time, starting with Design Dojo.
+---
+{%- assign p0 = site.data.projects.first %}
+<section class="wrap page-head rise">
+  <p class="eyebrow">Work · Side project{% if p0.status %} · {{ p0.status }}{% endif %}</p>
+  <h1 class="page-title">{{ p0.name }}.</h1>
+  <p class="lede">{{ p0.description }}</p>
+  {% include work-nav.html current="projects" %}
+</section>
+
+{%- for p in site.data.projects %}
+<section class="wrap section section--tight" aria-label="{{ p.name }}">
+  {%- unless forloop.first %}<h2 class="section-title" style="margin-bottom: 12px">{{ p.name }}</h2><p class="lede" style="margin: 0 0 28px">{{ p.description }}</p>{% endunless %}
+  <figure class="card" style="margin: 0">
+    {%- if p.flow %}{% include flow.html nodes=p.flow %}{% endif %}
+    <div class="chips" style="margin-top: 20px">
+      {%- for i in p.ai_tags %}<span class="chip chip--blue">{{ i }}</span>{% endfor %}
+      {%- for i in p.tags %}<span class="chip">{{ i }}</span>{% endfor %}
+      <span style="margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap">
+        {%- if p.notes and p.notes != "" %}<a href="{{ p.notes }}" target="_blank" rel="noopener" style="font-weight: 500">Read the build notes ›</a>{% endif %}
+        {%- if p.code and p.code != "" %}<a href="{{ p.code }}" target="_blank" rel="noopener" style="font-weight: 500">Source ›</a>{% endif %}
+        {%- if p.demo and p.demo != "" %}<a href="{{ p.demo }}" target="_blank" rel="noopener" style="font-weight: 500">Live demo ›</a>{% endif %}
+      </span>
+    </div>
+  </figure>
+</section>
+{%- endfor %}

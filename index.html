@@ -1,147 +1,89 @@
 ---
 layout: default
-contact: true
 ---
 {%- assign work = '/work/' | relative_url -%}
 
-<!-- Compact intro -->
-<section class="intro">
-  <div class="wrap intro__row">
-    <div class="intro__text">
-      <span class="pill">Senior Software Engineer · Miro · Amsterdam</span>
-      <h1 class="hero__title">I build enterprise platforms and <span class="hl">the AI agents that run on them</span>.</h1>
-      <p class="hero__lede">10+ years turning manual enterprise processes into secure, self-serve products used by millions. Founder of Women in Engineering at Miro.</p>
-    </div>
+<section class="hero rise">
+  <div class="wrap">
+    <p class="eyebrow">Senior Software Engineer · Miro · {{ site.location | split: "," | first }}</p>
+    <h1 class="display">I build enterprise platforms and <span class="accent">the AI agents that run on them.</span></h1>
+    <p class="lede">10+ years turning manual enterprise processes into secure, self-serve products used by millions. Founder of Women in Engineering at Miro.</p>
     <div class="btn-row">
       <a class="btn btn--primary" href="{{ work }}">See my work {% include icon.html name="arrow" size=14 %}</a>
       {%- if site.resume and site.resume != "" %}
-      <a class="btn btn--outline" href="{{ site.resume | relative_url }}" download>Résumé {% include icon.html name="download" size=14 %}</a>
+      <a class="btn btn--grey" href="{{ site.resume | relative_url }}" download>Résumé {% include icon.html name="download" size=14 %}</a>
       {%- else %}
-      <a class="btn btn--outline" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include icon.html name="external" size=14 %}</a>
+      <a class="btn btn--grey" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include icon.html name="external" size=14 %}</a>
       {%- endif %}
     </div>
   </div>
 </section>
 
-<!-- Bento: each tile is a summary that opens its full page -->
-<section class="wrap bento" aria-label="Highlights">
+<section class="wrap" aria-label="Impact">
+  <ul class="stats">
+    {%- for s in site.data.stats %}
+    <li class="stat"><b class="c-{{ s.color }}">{{ s.value }}</b><span>{{ s.label }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
 
-  <!-- What I'm building now -->
-  <a class="tile tile--s4" href="{{ work }}#theme-agentic-ai">
-    <div class="tile__head"><span class="tile__kicker">What I'm building now</span><span class="tag">Agentic AI</span></div>
-    <h2 class="tile__title">An AI admin assistant that's safe for the enterprise</h2>
-    <div class="pipe pipe--mini">
-      <div class="node"><span class="node__who">Admin</span><span class="node__what">Asks a question</span></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="node node--loop"><span class="node__who">Agent</span><span class="node__what">Picks a tool</span></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="node node--hl"><span class="node__who">Tool layer · mine</span><span class="node__what">Runs as the real user</span></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="node"><span class="node__who">Agent</span><span class="node__what">Answers safely</span></div>
-    </div>
-    <span class="tile__go">How it works {% include icon.html name="arrow" size=14 %}</span>
-  </a>
+<!-- Each tile is a summary that opens its own page -->
+<section class="wrap section section--tight" aria-label="Highlights">
+  <div class="bento">
 
-  <!-- Career -->
-  {%- assign now_s = site.time | date: "%s" | plus: 0 %}
-  {%- assign jobs_oldest_first = site.data.experience | reverse %}
-  <a class="tile tile--s2 tile--sticky" href="{{ work }}#experience">
-    <span class="tile__kicker">Career</span>
-    <div>
-      <div class="tile__big">10+</div>
-      <div class="tile__sub">years building B2B platforms, {{ site.data.experience.size }} companies</div>
-    </div>
-    <div class="mini-career" role="img" aria-label="Time at each company: {% for j in jobs_oldest_first %}{{ j.short }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
-      {%- for j in jobs_oldest_first %}
-        {%- assign s = j.start | date: "%s" | plus: 0 %}
-        {%- if j.end == "present" %}{% assign e = now_s %}{% else %}{% assign e = j.end | date: "%s" | plus: 0 %}{% endif %}
-        {%- assign days = e | minus: s | divided_by: 86400 %}
-      <span style="flex-grow: {{ days }}; opacity: {% if forloop.last %}1{% else %}{{ forloop.index | times: 0.15 | plus: 0.15 }}{% endif %}"></span>
-      {%- endfor %}
-    </div>
-  </a>
+    <a class="card tile press s4" href="{{ work }}">
+      <span class="kicker">What I'm building now · Agentic AI</span>
+      <h2 class="card-title">An AI admin assistant that's safe for the enterprise</h2>
+      <span class="chips"><span class="step">Admin asks</span><span class="chev" aria-hidden="true">›</span><span class="step">Agent picks a tool</span><span class="chev" aria-hidden="true">›</span><span class="step step--hl">My tool layer runs as the real user</span><span class="chev" aria-hidden="true">›</span><span class="step">Safe answer</span></span>
+      <span class="tile__go">How it works ›</span>
+    </a>
 
-  <!-- Themes -->
-  <a class="tile tile--s3" href="{{ work }}#themes">
-    <div class="tile__head"><span class="tile__kicker">What I work on</span><span class="icon-tile icon-tile--sm">{% include icon.html name="tag" size=18 %}</span></div>
-    <h2 class="tile__title">Six themes, one platform</h2>
-    <div class="chips">
-      {%- for t in site.data.themes %}
-      <span class="chip chip--icon"><span class="chip__dot tone--{{ t.tone | default: 'blue' }}">{% include icon.html name=t.icon size=12 %}</span>{{ t.name }}</span>
-      {%- endfor %}
-    </div>
-    <span class="tile__go">Explore my work {% include icon.html name="arrow" size=14 %}</span>
-  </a>
+    <a class="card card--grey tile press s2" href="{{ '/work/experience/' | relative_url }}">
+      <span class="kicker">Career</span>
+      <span class="tile__big">10+</span>
+      <span class="tile__text">years building B2B platforms at {{ site.data.experience.size }} companies, now {{ site.data.experience.first.company }}.</span>
+      {% include career-bar.html class="career-bar--sm" %}
+    </a>
 
-  <!-- Latest writing -->
-  {%- assign latest = site.posts.first %}
-  {%- if latest %}
-  {%- assign latest_href = latest.url | relative_url %}
-  {%- if latest.external_url %}{% assign latest_href = latest.external_url %}{% endif %}
-  {%- assign latest_icon = latest.icon | default: "pen" %}
-  <a class="tile tile--s3" href="{{ latest_href }}"{% if latest.external_url %} target="_blank" rel="noopener"{% endif %}>
-    <div class="tile__head"><span class="tile__kicker">Latest writing</span><span class="icon-tile icon-tile--sm">{% include icon.html name=latest_icon size=18 %}</span></div>
-    {%- if latest.series %}<span class="pill pill--sm">{{ latest.series }}</span>{% endif %}
-    <h2 class="tile__title">{{ latest.title }}</h2>
-    <div class="split-bar" aria-hidden="true"><span class="split-bar__a">Prompt</span><span class="split-bar__b">Engineering around the model</span></div>
-    <span class="tile__go">Read the post{% if latest.read_time %} · {{ latest.read_time | remove: " read" }}{% endif %} {% include icon.html name="arrow" size=14 %}</span>
-  </a>
-  {%- endif %}
+    <a class="card card--grey tile press s3" href="{{ work }}">
+      <span class="kicker">What I work on</span>
+      <h2 class="card-title">Six themes, one platform</h2>
+      <span class="chips">{% for t in site.data.themes %}<span class="chip chip--white">{{ t.name }}</span>{% endfor %}</span>
+      <span class="tile__go">Explore my work ›</span>
+    </a>
 
-  <!-- Impact -->
-  <div class="tile tile--s2">
-    <span class="tile__kicker">Impact</span>
-    <ul class="mini-stats">
-      {%- for s in site.data.stats offset: 1 limit: 4 %}
-      <li><b class="mono c-{{ s.color }}">{{ s.value }}</b><span>{{ s.label | remove: ", mid-incident" | replace: "orphaned records cleaned up", "orphaned records cleaned" }}</span></li>
-      {%- endfor %}
-    </ul>
+    {%- assign latest = site.posts.first %}
+    {%- if latest %}
+    <a class="card tile press s3" href="{{ '/blog/' | relative_url }}">
+      <span class="kicker">Latest writing{% if latest.read_time %} · {{ latest.read_time | remove: " read" }}{% endif %}</span>
+      {%- if latest.series %}<span class="small" style="color: var(--link); font-weight: 500">{{ latest.series }}</span>{% endif %}
+      <h2 class="card-title">{{ latest.title }}</h2>
+      <span class="tile__go">All writing ›</span>
+    </a>
+    {%- endif %}
+
+    {%- assign p = site.data.projects.first %}
+    {%- if p %}
+    <a class="card tile press s2" href="{{ '/work/projects/' | relative_url }}">
+      <span class="kicker">Side project{% if p.status %} · {{ p.status }}{% endif %}</span>
+      <h2 class="card-title">{{ p.name }}</h2>
+      <span class="tile__text">Practise system design interviews with an AI interviewer and get an honest grade.</span>
+      <span class="tile__go">See the build ›</span>
+    </a>
+    {%- endif %}
+
+    <a class="card card--grey tile press s2" href="{{ '/community/' | relative_url }}">
+      <span class="kicker">Community</span>
+      <h2 class="card-title">Lifting as we climb</h2>
+      <span class="tile__text">Founder and convenor, Women in Engineering at Miro.</span>
+      <span class="tile__go">Mentoring, workshops, hiring ›</span>
+    </a>
+
+    <a class="card card--grey tile press s2" href="{{ '/work/skills/' | relative_url }}">
+      <span class="kicker">Toolbox</span>
+      <span style="font-weight: 600; line-height: 1.5">{{ site.data.skills.toolbox | join: " · " }} · <span class="c-blue">{{ site.data.skills.toolbox_ai | join: " · " }}</span></span>
+      <span class="tile__go">All skills ›</span>
+    </a>
+
   </div>
-
-  <!-- Side project -->
-  {%- assign p = site.data.projects.first %}
-  {%- if p %}
-  <a class="tile tile--s2" href="{{ work }}#projects">
-    <div class="tile__head"><span class="tile__kicker">Side project</span>{% if p.status %}<span class="tag">{{ p.status }}</span>{% endif %}</div>
-    <h2 class="tile__title">{{ p.name }}</h2>
-    <p class="tile__text">Practise system design interviews with an AI interviewer and get an honest grade.</p>
-    <div class="pipe pipe--mini pipe--row">
-      <div class="node"><span class="node__who">Alex</span><span class="node__what">Interviews</span></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="node node--hl"><span class="node__who">Sam</span><span class="node__what">Grades</span></div>
-    </div>
-    <span class="tile__go">See the build {% include icon.html name="arrow" size=14 %}</span>
-  </a>
-  {%- endif %}
-
-  <!-- Community -->
-  <a class="tile tile--s2 tile--soft" href="{{ '/community/' | relative_url }}">
-    <div class="tile__head"><span class="tile__kicker">Community</span><span class="icon-tile icon-tile--sm icon-tile--solid">{% include icon.html name="star" size=18 %}</span></div>
-    <h2 class="tile__title">Lifting as we climb</h2>
-    <p class="tile__text">Founder &amp; Convenor, Women in Engineering at Miro.</p>
-    <ul class="mini-goals" aria-label="What the community is for">
-      {%- for g in site.data.wie.goals %}
-      <li class="tone--{{ g.tone | default: 'blue' }}" title="{{ g.name }}">{% include icon.html name=g.icon size=15 %}<span class="sr">{{ g.name }}</span></li>
-      {%- endfor %}
-    </ul>
-    <span class="tile__go">Mentoring, workshops, hiring {% include icon.html name="arrow" size=14 %}</span>
-  </a>
-
-  <!-- Toolbox -->
-  <a class="tile tile--s3" href="{{ work }}#skills">
-    <div class="tile__head"><span class="tile__kicker">Toolbox</span><span class="icon-tile icon-tile--sm icon-tile--amber">{% include icon.html name="braces" size=18 %}</span></div>
-    <p class="toolbox">{{ site.data.skills.toolbox | join: " · " }} · <span class="c-blue">{{ site.data.skills.toolbox_ai | join: " · " }}</span></p>
-    <span class="tile__go">All skills {% include icon.html name="arrow" size=14 %}</span>
-  </a>
-
-  <!-- Say hi -->
-  <div class="tile tile--s3 tile--dark" id="contact">
-    <span class="tile__kicker">Say hi</span>
-    <h2 class="tile__title">Let's talk platforms, AI agents, or who gets to build them.</h2>
-    <div class="btn-row tile__go">
-      <a class="btn btn--light" href="mailto:{{ site.email }}">Email me</a>
-      <a class="btn btn--ghost" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include icon.html name="external" size=14 %}</a>
-    </div>
-  </div>
-
 </section>
