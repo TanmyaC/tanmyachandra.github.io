@@ -141,6 +141,8 @@ main { padding-bottom: 96px; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.shot { margin: 0 0 20px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--fill); }
+.shot img { display: block; width: 100%; height: auto; }
 
 /* ---------- Chips ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -234,6 +236,7 @@ main { padding-bottom: 96px; }
 .skill-group--wide .kicker { color: var(--link); }
 .skill-group .chip { background: #fff; color: var(--ink); font-size: 0.875rem; border-radius: 10px; }
 .skill-group--wide .chip { color: var(--link); }
+.skill-group .chip--blue { color: var(--link); }
 
 /* ---------- Writing ---------- */
 .post-card { display: flex; flex-direction: column; gap: 14px; color: var(--ink); padding: 40px; }

@@ -7,14 +7,14 @@ description: What Tanmya Chandra builds on Miro's Enterprise Platform, theme by 
 <section class="wrap page-head rise">
   <p class="eyebrow">Work</p>
   <h1 class="page-title">What I build, and where.</h1>
-  <p class="lede">Ten years on enterprise platforms, most recently Miro's. Here's what I'm building now, and the six themes that run through my work.</p>
+  <p class="lede">Ten years on enterprise platforms, most recently Miro's. Here's what I'm building at Miro and on my own, and the six themes that run through my work.</p>
   {% include work-nav.html current="themes" %}
 </section>
 
-<!-- What I'm building now -->
+<!-- At Miro now -->
 {%- assign hero = site.data.hero.figure %}
 <section class="wrap section section--tight" aria-labelledby="now-h">
-  <p class="eyebrow">What I'm building now</p>
+  <p class="eyebrow">At Miro now</p>
   <h2 id="now-h" class="section-title">An AI admin assistant that's safe for the enterprise.</h2>
   <p class="lede">Enterprise admins ask Miro's assistant about their organization, teams, users and settings. I architected the tool layer the agent calls, so every answer runs with the real user's permissions.</p>
   <figure class="card section__body" style="margin-left: 0; margin-right: 0">
@@ -22,6 +22,20 @@ description: What Tanmya Chandra builds on Miro's Enterprise Platform, theme by 
     {%- if hero.caption %}<figcaption class="fig-caption">{{ hero.caption }}</figcaption>{% endif %}
   </figure>
 </section>
+
+<!-- What I'm building -->
+{%- assign p = site.data.projects.first %}
+{%- if p %}
+<section class="wrap section section--tight" aria-label="What I'm building">
+  <a class="card card--grey tile press" style="min-height: 0" href="{{ '/work/projects/' | relative_url }}">
+    <span class="kicker">What I'm building{% if p.status %} · {{ p.status }}{% endif %}</span>
+    <h2 class="card-title">{{ p.name }}</h2>
+    <span class="tile__text">{{ p.short | default: p.description }}</span>
+    {%- if p.ai_tags %}<span class="chips">{% for i in p.ai_tags %}<span class="chip chip--white chip--blue">{{ i }}</span>{% endfor %}</span>{% endif %}
+    <span class="tile__go">See the AI engineering inside ›</span>
+  </a>
+</section>
+{%- endif %}
 
 <!-- Themes -->
 <section class="wrap section" id="themes" aria-labelledby="themes-h">

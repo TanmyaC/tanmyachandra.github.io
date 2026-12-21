@@ -9,12 +9,12 @@ Almost everything is in YAML under `_data/`, so you rarely need to touch HTML:
 | What | File |
 | --- | --- |
 | Name, email, LinkedIn, résumé path | `_config.yml` |
-| "What I'm building now" diagram on the Work page | `_data/hero.yml` |
+| "At Miro now" diagram on the Work page | `_data/hero.yml` |
 | Headline stats | `_data/stats.yml` |
 | Theme tabs and their diagrams (`guards`, `flow`, `bars`, `sticky`) | `_data/themes.yml` |
 | Experience timeline and "Before Miro" cards (`highlight`) | `_data/experience.yml` |
 | Skills + education | `_data/skills.yml` |
-| Side projects | `_data/projects.yml` |
+| What I'm building (Design Dojo) | `_data/projects.yml` |
 | Women in Engineering | `_data/wie.yml` |
 | References (talks, articles, recommendations) | `_data/references.yml` |
 
@@ -64,7 +64,7 @@ Then open http://localhost:4000.
 | Page | File | What's on it |
 |---|---|---|
 | Home | `index.html` | Short intro and a grid of tiles that link to the other pages |
-| Work | `work.html` | Themes, experience, skills, personal projects, references |
+| Work | `work.html` | Themes, experience, skills, what I'm building, references |
 | Writing | `blog/index.html` | All posts and what's coming next |
 | Community | `community.html` | Women in Engineering |
 

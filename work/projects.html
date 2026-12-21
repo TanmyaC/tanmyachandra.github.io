@@ -1,31 +1,60 @@
 ---
 layout: default
-title: Side projects
+title: What I'm building
 permalink: /work/projects/
-description: Personal projects I build on my own time, starting with Design Dojo.
+description: What Tanmya Chandra is building, starting with Design Dojo, an AI system design interview room.
 ---
 {%- assign p0 = site.data.projects.first %}
 <section class="wrap page-head rise">
-  <p class="eyebrow">Work · Side project{% if p0.status %} · {{ p0.status }}{% endif %}</p>
+  <p class="eyebrow">Work · What I'm building{% if p0.status %} · {{ p0.status }}{% endif %}</p>
   <h1 class="page-title">{{ p0.name }}.</h1>
   <p class="lede">{{ p0.description }}</p>
+  {%- if p0.why %}<p class="lede" style="margin-top: 12px">{{ p0.why }}</p>{% endif %}
   {% include work-nav.html current="projects" %}
 </section>
 
 {%- for p in site.data.projects %}
 <section class="wrap section section--tight" aria-label="{{ p.name }}">
   {%- unless forloop.first %}<h2 class="section-title" style="margin-bottom: 12px">{{ p.name }}</h2><p class="lede" style="margin: 0 0 28px">{{ p.description }}</p>{% endunless %}
+
+  {%- if p.image %}
+  <figure class="shot">
+    <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: p.name }}" loading="lazy" width="2880" height="2000">
+  </figure>
+  {%- endif %}
+
   <figure class="card" style="margin: 0">
     {%- if p.flow %}{% include flow.html nodes=p.flow %}{% endif %}
     <div class="chips" style="margin-top: 20px">
       {%- for i in p.ai_tags %}<span class="chip chip--blue">{{ i }}</span>{% endfor %}
       {%- for i in p.tags %}<span class="chip">{{ i }}</span>{% endfor %}
       <span style="margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap">
+        {%- if p.code and p.code != "" %}<a href="{{ p.code }}" target="_blank" rel="noopener" style="font-weight: 500">Source on GitHub ›</a>{% endif %}
         {%- if p.notes and p.notes != "" %}<a href="{{ p.notes }}" target="_blank" rel="noopener" style="font-weight: 500">Read the build notes ›</a>{% endif %}
-        {%- if p.code and p.code != "" %}<a href="{{ p.code }}" target="_blank" rel="noopener" style="font-weight: 500">Source ›</a>{% endif %}
         {%- if p.demo and p.demo != "" %}<a href="{{ p.demo }}" target="_blank" rel="noopener" style="font-weight: 500">Live demo ›</a>{% endif %}
       </span>
     </div>
   </figure>
+
+  {%- if p.stats %}
+  <ul class="stats" style="margin-top: 20px" aria-label="{{ p.name }} in numbers">
+    {%- for s in p.stats %}
+    <li class="stat"><b class="c-{{ s.color | default: 'ink' }}">{{ s.value }}</b><span>{{ s.label }}</span></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- if p.decisions %}
+  <h2 class="kicker" style="margin: 56px 0 20px">The AI engineering inside</h2>
+  <div class="grid-3">
+    {%- for d in p.decisions %}
+    <div class="skill-group">
+      {%- if d.term %}<span class="chip chip--blue" style="align-self: flex-start">{{ d.term }}</span>{% endif %}
+      <h3 style="font-size: 1.0625rem; letter-spacing: -0.01em">{{ d.title }}</h3>
+      <p class="tile__text" style="margin: 0">{{ d.text }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
 </section>
 {%- endfor %}

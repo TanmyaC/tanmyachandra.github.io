@@ -4,6 +4,6 @@
   <a class="btn btn--sm {% if include.current == 'experience' %}btn--dark{% else %}btn--grey{% endif %}" href="{{ '/work/experience/' | relative_url }}"{% if include.current == 'experience' %} aria-current="page"{% endif %}>Experience</a>
   <a class="btn btn--sm {% if include.current == 'skills' %}btn--dark{% else %}btn--grey{% endif %}" href="{{ '/work/skills/' | relative_url }}"{% if include.current == 'skills' %} aria-current="page"{% endif %}>Skills</a>
   {%- if site.data.projects.size > 0 %}
-  <a class="btn btn--sm {% if include.current == 'projects' %}btn--dark{% else %}btn--grey{% endif %}" href="{{ '/work/projects/' | relative_url }}"{% if include.current == 'projects' %} aria-current="page"{% endif %}>Side project</a>
+  <a class="btn btn--sm {% if include.current == 'projects' %}btn--dark{% else %}btn--grey{% endif %}" href="{{ '/work/projects/' | relative_url }}"{% if include.current == 'projects' %} aria-current="page"{% endif %}>Building</a>
   {%- endif %}
 </nav>

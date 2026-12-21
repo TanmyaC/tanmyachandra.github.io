@@ -32,7 +32,7 @@ layout: default
   <div class="bento">
 
     <a class="card tile press s4" href="{{ work }}">
-      <span class="kicker">What I'm building now · Agentic AI</span>
+      <span class="kicker">At Miro now · Agentic AI</span>
       <h2 class="card-title">An AI admin assistant that's safe for the enterprise</h2>
       <span class="chips"><span class="step">Admin asks</span><span class="chev" aria-hidden="true">›</span><span class="step">Agent picks a tool</span><span class="chev" aria-hidden="true">›</span><span class="step step--hl">My tool layer runs as the real user</span><span class="chev" aria-hidden="true">›</span><span class="step">Safe answer</span></span>
       <span class="tile__go">How it works ›</span>
@@ -65,10 +65,11 @@ layout: default
     {%- assign p = site.data.projects.first %}
     {%- if p %}
     <a class="card tile press s2" href="{{ '/work/projects/' | relative_url }}">
-      <span class="kicker">Side project{% if p.status %} · {{ p.status }}{% endif %}</span>
+      <span class="kicker">What I'm building{% if p.status %} · {{ p.status }}{% endif %}</span>
       <h2 class="card-title">{{ p.name }}</h2>
-      <span class="tile__text">Practise system design interviews with an AI interviewer and get an honest grade.</span>
-      <span class="tile__go">See the build ›</span>
+      <span class="tile__text">{{ p.short | default: p.description }}</span>
+      {%- if p.ai_tags %}<span class="chips">{% for i in p.ai_tags limit: 3 %}<span class="chip chip--blue">{{ i }}</span>{% endfor %}</span>{% endif %}
+      <span class="tile__go">See how it's built ›</span>
     </a>
     {%- endif %}
 

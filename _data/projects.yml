@@ -1,25 +1,90 @@
-# Personal projects. The first one is shown large. Leave code/demo/notes empty to hide a link.
+# What I'm building. The first one is shown large. Leave code/demo/notes empty to hide a link.
 # Optional `flow` draws boxes and arrows: [{who, what, eff, highlight: true}]
 #
 # Template:
 # - name: My project
 #   status: shipped            # optional small tag
 #   description: What it does and why you built it.
+#   why: Why you're building it (optional)
+#   image: /assets/img/shot.png   # optional screenshot, with image_alt
+#   stats: [{value, label}]       # optional headline numbers
+#   decisions: [{term, title, text}]  # optional; `term` is the AI concept, shown in blue
 #   tags: [Kotlin, Postgres]   # `ai_tags` render in blue
 #   code: https://github.com/...
 #   demo: https://...
 #   notes: https://...         # a write-up
 - name: Design Dojo
-  status: in progress
+  status: in active development
+  short: A system design interview room with an AI interviewer that reads your whiteboard and grades you with evidence.
   description: >-
-    A mock system design interview app. You practise with an AI interviewer and get an honest,
-    evidence-backed grade. I'm building it from scratch as I learn AI engineering, and writing about it as I go.
+    A system design interview room. An AI interviewer scopes the problem with you, reads your whiteboard,
+    pushes on the weakest part of your design and grades you with evidence. Then a second agent designs
+    its own answer and shows you where yours differs.
+  why: >-
+    I'm building it to own an AI product end to end: agent design, prompts, cost, latency, voice and
+    observability, with the same bar I hold for production backends.
+  image: /assets/img/designdojo-room.png
+  image_alt: >-
+    The Design Dojo interview room: a whiteboard with a URL shortener design, the interviewer's comment
+    pinned to the ID allocator, and the conversation beside it.
   flow:
-    - { who: Alex, what: Interviews you, eff: "scopes, pushes back, grades" }
-    - { who: Sam, what: Model solution, eff: never sees your design, highlight: true }
+    - { who: Alex · interviewer, what: Runs the interview, eff: "scopes, sees the board, pushes back" }
+    - { who: Alex · debrief, what: Grades with evidence, eff: "verdict, 4 competencies, your own quotes" }
+    - { who: Sam · principal, what: Designs the model answer, eff: never sees your design, highlight: true }
     - { who: Sam, what: Compares with yours, eff: then answers follow-ups }
-  ai_tags: [LLM pipelines, Evals]
-  tags: [Diagram understanding, Voice in and out]
-  code: ""
+  stats:
+    - { value: "−70%", label: "input cost per turn with prompt caching", color: blue }
+    - { value: "~90%", label: "of each turn's input read from cache", color: green }
+    - { value: "~$0.49", label: "per full interview before caching", color: ink }
+    - { value: "<1 s", label: "to the interviewer's first spoken sentence, on CPU", color: amber }
+  decisions:
+    - term: Multi-agent
+      title: Two agents, kept apart
+      text: >-
+        Sam designs the model solution from the agreed scope without seeing your answer, then compares
+        area by area: matches, also valid, flawed or wrong. The grade can't drift toward what you drew.
+    - term: LLM-as-judge
+      title: Graded against a written rubric
+      text: >-
+        The debrief rates four competencies from 1 to 4 against a rubric for your level, and every green
+        or red flag has to quote your own words as evidence.
+    - term: Context engineering
+      title: Each agent sees only what it should
+      text: >-
+        Every question carries a hidden spec (real scale, the crux, curveballs) that only the interviewer
+        sees, on the server. The whiteboard reaches the model as structured text with every message.
+    - term: Prompt caching
+      title: Prompts laid out for the cache
+      text: >-
+        Prompt parts are ordered by how often they change, with 1-hour and 5-minute breakpoints. A check
+        fails if a cached prefix drifts by one byte, and replaying recorded interviews measured the saving.
+    - term: Reasoning effort
+      title: Effort tuned per route
+      text: >-
+        Interview turns run at low effort, because speed matters mid-conversation. The debrief and model
+        solution run at high effort, where depth matters more than latency.
+    - term: Speech AI
+      title: Self-hosted voice
+      text: >-
+        Whisper for speech to text, Kokoro for the interviewer's voice and Silero for turn detection run
+        on my own speech server. No third-party voice service, and audio is never stored.
+    - term: LLM observability
+      title: Every call is traceable
+      text: >-
+        Every request, Claude call and speech call logs one JSON line with a shared request ID, token
+        counts, time to first token and outcome. A Grafana dashboard reads them.
+    - term: Cost tracking
+      title: Cost per interview, not per month
+      text: >-
+        Each call is priced from its token counts, each session shows its cost and cache hit rate, and a
+        report breaks spend down by route, with p50 and p90 latency.
+    - term: Reliability
+      title: Model calls that degrade gracefully
+      text: >-
+        Every call streams, a declined request retries on a fallback model, malformed JSON is salvaged,
+        and replies are normalized, so an unexpected shape can't break a page.
+  ai_tags: [Multi-agent, LLM-as-judge, Context engineering, Prompt caching, LLM observability, Speech AI]
+  tags: [Claude API, Next.js, TypeScript, FastAPI, Whisper, Docker, Grafana]
+  code: https://github.com/TanmyaC/designdojo
   demo: ""
   notes: https://claude.ai/artifact/3hKEAzibp3bXky6btguDUP
