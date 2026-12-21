@@ -1,0 +1,35 @@
+---
+layout: default
+title: Experience
+permalink: /work/experience/
+description: Ten years and five companies, from Oracle payroll to Miro's Enterprise Platform.
+---
+<section class="wrap page-head rise">
+  <p class="eyebrow">Work</p>
+  <h1 class="page-title">Ten years, five companies.</h1>
+  <p class="lede">From payroll at Oracle to logistics marketplaces to the enterprise platform at Miro.</p>
+  {% include work-nav.html current="experience" %}
+</section>
+
+<section class="wrap section section--tight" aria-label="Roles">
+  {% include career-bar.html %}
+  <ol class="roles">
+    {%- for j in site.data.experience %}
+    <li class="role" id="{{ j.company | slugify }}">
+      <div class="role__when"><div class="role__co">{{ j.company }}</div><div class="role__date">{{ j.dates }} · {{ j.location }}</div></div>
+      <div class="role__body">
+        <div class="role__title">{{ j.role }}</div>
+        {%- if j.summary %}<p>{{ j.summary }}</p>{% endif %}
+        {%- if j.points %}
+        <ul>{% for p in j.points %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul>
+        {%- endif %}
+        {%- if j.themes %}
+        <p><a href="{{ '/work/' | relative_url }}">See the six themes of this role ›</a></p>
+        {%- endif %}
+        {%- if j.stack %}<p class="role__stack">{{ j.stack }}</p>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="edu">Education: {{ site.data.skills.education }}</p>
+</section>

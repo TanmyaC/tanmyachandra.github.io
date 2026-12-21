@@ -1,0 +1,10 @@
+{%- comment -%}Boxes for a flow: include flow.html nodes=list{%- endcomment -%}
+<div class="flow">
+  {%- for n in include.nodes %}
+  <div class="node{% if n.highlight %} node--hl{% endif %}{% if n.loop %} node--loop{% endif %}">
+    {%- if n.who %}<span class="node__who">{{ n.who }}</span>{% endif %}
+    <span class="node__what">{{ n.what }}</span>
+    {%- if n.eff %}<span class="node__eff">{{ n.eff }}</span>{% endif %}
+  </div>
+  {%- endfor %}
+</div>

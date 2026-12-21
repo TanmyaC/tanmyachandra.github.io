@@ -6,13 +6,11 @@ description: Talks, writing and recommendations.
 ---
 {%- assign refs = site.data.references %}
 {%- assign kinds = refs | map: "kind" | uniq %}
-<section class="section">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">References</span>
-      <h2>References</h2>
-      <p class="section__aside">Talks, writing, and what people I've worked with say.</p>
-    </div>
+<section class="wrap page-head rise">
+  <div>
+    <p class="eyebrow">References</p>
+    <h1 class="page-title">References.</h1>
+    <p class="lede">Talks, writing, and what people I've worked with say.</p>
 
     {%- if refs.size == 0 %}
     <p class="empty">Nothing here yet.</p>

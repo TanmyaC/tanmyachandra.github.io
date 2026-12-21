@@ -1,4 +1,5 @@
 # Newest first. `start`/`end` (YYYY-MM-DD, or end: present) size the timeline bar.
+# `highlight` is the one-line summary on the Work page's "Before Miro" cards.
 - company: Miro
   short: Miro 2022–now
   color: seg4
@@ -19,6 +20,7 @@
   start: 2021-06-01
   end: 2021-12-31
   location: Delft
+  highlight: Backend software for container terminal and logistics operations.
   summary: Built backend software for container terminal and logistics operations, bringing real-time logistics platform experience to port and terminal systems.
 
 - company: Turvo
@@ -29,6 +31,7 @@
   start: 2018-05-01
   end: 2021-05-31
   location: India
+  highlight: Built the core of Marketplace, where shippers and carriers negotiate offers, and expanded the platform to multi-modal transport.
   points:
     - "**Built the core of Marketplace**, a new product where shippers and carriers find each other and negotiate offers."
     - "**Expanded the platform to multi-modal transport** by redesigning the core shipments model; built ETA and running-late predictions on Google and HERE maps."
@@ -43,6 +46,7 @@
   start: 2015-09-01
   end: 2018-05-31
   location: Hyderabad
+  highlight: Led the Dutch PGGM pension report and brought self-service payslips to mobile across all EMEA localizations.
   points:
     - "**Led the Dutch PGGM pension report** so Netherlands customers could meet government reporting requirements."
     - "**Brought self-service payslips to mobile** across all EMEA localizations, for organizations with hundreds of thousands of employees."
@@ -56,4 +60,5 @@
   start: 2014-07-01
   end: 2015-08-31
   location: Bengaluru
+  highlight: Batch-processing automation the client expanded into a larger joint effort.
   summary: Built batch-processing automation that the client expanded into a larger joint development effort.

@@ -3,58 +3,41 @@ layout: default
 title: Community
 permalink: /community/
 description: Women in Engineering at Miro, founded and led by Tanmya Chandra.
-contact: true
 ---
-<!-- Women in Engineering -->
 {%- assign wie = site.data.wie %}
-<section class="section section--first" id="women-in-engineering">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="pill">Community · Women in Engineering</span>
-    </div>
-    <div class="wie__intro">
-      <div>
-        <h1 class="page__title">Lifting as we climb.</h1>
-        <p class="wie__lede">I'm the <strong>Founder &amp; Convenor of Women in Engineering at Miro</strong>, a community I started for the <span class="hl">growth, confidence and career success</span> of women engineers.</p>
-        <ul class="goals" aria-label="What the community is for">
-          {%- for g in wie.goals %}
-          <li class="goal"><span class="icon-tile icon-tile--{{ g.tone | default: 'blue' }}">{% include icon.html name=g.icon size=18 %}</span>{{ g.name }}</li>
-          {%- endfor %}
-        </ul>
-      </div>
-      {%- if wie.quote.text and wie.quote.text != "" %}
-      <figure class="sticky wie__quote">
-        <blockquote>{{ wie.quote.text }}</blockquote>
-        {%- if wie.quote.author != "" %}<figcaption>— {{ wie.quote.author }}</figcaption>{% endif %}
-      </figure>
-      {%- endif %}
-    </div>
+<section class="wrap hero hero--sm rise" id="women-in-engineering">
+  <p class="eyebrow" style="color: var(--link); font-weight: 600">Community</p>
+  <h1 class="display">Lifting as we climb.</h1>
+  <p class="lede">I founded and convene Women in Engineering at Miro: a space for women engineers to grow, build confidence and move their careers forward.</p>
+  <ul class="goals" aria-label="What the community is for">
+    {%- for g in wie.goals %}<li>{% include icon.html name=g.icon size=15 %}{{ g.name }}</li>{% endfor %}
+  </ul>
+  {%- if wie.quote.text and wie.quote.text != "" %}
+  <figure class="card card--grey" style="margin: 40px auto 0; max-width: 640px">
+    <blockquote style="margin: 0; font-size: 1.25rem">“{{ wie.quote.text }}”</blockquote>
+    {%- if wie.quote.author != "" %}<figcaption class="small muted" style="margin-top: 12px">{{ wie.quote.author }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+</section>
 
-    <div class="wie__pillars">
-      {%- for p in wie.pillars %}
-      <div class="card wie-card{% if forloop.first %} wie-card--feature{% endif %}">
-        <div class="wie-card__top">
-          <span class="icon-tile{% if forloop.first %} icon-tile--solid{% endif %}">{% include icon.html name=p.icon size=20 %}</span>
-          <span class="mono wie-card__label">{{ p.label }}</span>
-        </div>
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.text }}</p>
-      </div>
-      {%- endfor %}
+<section class="wrap section" aria-labelledby="roles-h">
+  <p class="eyebrow">How I show up</p>
+  <h2 id="roles-h" class="section-title">Founder, mentor, interviewer.</h2>
+  <div class="grid-3 section__body">
+    {%- for p in wie.pillars %}
+    <div class="card card--grey tile pillar">
+      <span class="kicker">{{ p.label }}</span>
+      <h3 class="card-title">{{ p.title }}</h3>
+      <p class="tile__text">{{ p.text }}</p>
     </div>
-
-    <figure class="fig">
-      <div class="fig__t">Workshops I've run</div>
-      <ol class="pipe">
-        {%- for w in wie.workshops %}
-        <li class="node node--icon{% if forloop.index == 2 %} node--hl{% endif %}">
-          <span class="node__icon">{% include icon.html name=w.icon size=20 %}</span>
-          <span class="node__who">0{{ forloop.index }}</span><span class="node__what">{{ w.name }}</span>
-        </li>
-        {%- endfor %}
-      </ol>
-    </figure>
+    {%- endfor %}
   </div>
 </section>
 
-{% include contact.html %}
+<section class="wrap section" aria-labelledby="ws-h">
+  <p class="eyebrow">Workshops</p>
+  <h2 id="ws-h" class="section-title">Sessions I run.</h2>
+  <ol class="workshops section__body">
+    {%- for w in wie.workshops %}<li><span class="mono">0{{ forloop.index }}</span>{{ w.name }}</li>{% endfor %}
+  </ol>
+</section>

@@ -1,0 +1,10 @@
+{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+{%- assign jobs_oldest_first = site.data.experience | reverse -%}
+<div class="career-bar {{ include.class }}" role="img" aria-label="Time at each company, oldest first: {% for j in jobs_oldest_first %}{{ j.company }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
+  {%- for j in jobs_oldest_first %}
+    {%- assign s = j.start | date: "%s" | plus: 0 %}
+    {%- if j.end == "present" %}{% assign e = now_s %}{% else %}{% assign e = j.end | date: "%s" | plus: 0 %}{% endif %}
+    {%- assign days = e | minus: s | divided_by: 86400 %}
+  <span class="bg-{{ j.color }}" style="flex-grow: {{ days }}"></span>
+  {%- endfor %}
+</div>

@@ -9,10 +9,10 @@ Almost everything is in YAML under `_data/`, so you rarely need to touch HTML:
 | What | File |
 | --- | --- |
 | Name, email, LinkedIn, résumé path | `_config.yml` |
-| Diagram under the headline | `_data/hero.yml` |
+| "What I'm building now" diagram on the Work page | `_data/hero.yml` |
 | Headline stats | `_data/stats.yml` |
 | Theme tabs and their diagrams (`guards`, `flow`, `bars`, `sticky`) | `_data/themes.yml` |
-| Experience timeline | `_data/experience.yml` |
+| Experience timeline and "Before Miro" cards (`highlight`) | `_data/experience.yml` |
 | Skills + education | `_data/skills.yml` |
 | Side projects | `_data/projects.yml` |
 | Women in Engineering | `_data/wie.yml` |
@@ -31,11 +31,11 @@ To offer a résumé download, add the PDF under `assets/` and set `resume:` in `
    ---
    Markdown goes here.
    ```
-2. Commit and push. The **Writing** nav link, the home-page section and the RSS feed (`/feed.xml`) list every post.
+2. Commit and push. The **Writing** page, the home-page tile and the RSS feed (`/feed.xml`) list every post.
 
 Optional front matter: `series: "Backend → AI Engineer · Part 1"` adds a pill, `read_time: 6 min read` shows on cards, and `external_url: https://...` makes the cards link to a post published somewhere else.
 
-Markdown blockquotes (`> like this`) render as sticky notes.
+Markdown blockquotes (`> like this`) render as soft grey panels.
 
 Work in progress goes in `_drafts/` (no date in the filename). Drafts are never published.
 
