@@ -8,9 +8,9 @@ email: tanmyachandra@gmail.com
 linkedin: https://www.linkedin.com/in/tanmyachandra
 resume: ""   # e.g. /assets/Tanmya-Chandra-Resume.pdf once you add the PDF (empty hides the links)
 
-# Leave both empty for a user site (https://<username>.github.io).
-# For a project site the GitHub Actions workflow sets baseurl automatically.
-url: ""
+# url is the custom domain set in GitHub under Settings > Pages.
+# Keep baseurl empty: the GitHub Actions workflow sets it automatically.
+url: "https://tanmyachandra.com"
 baseurl: ""
 
 permalink: /blog/:year/:month/:title/
